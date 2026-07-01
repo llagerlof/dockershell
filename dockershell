@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+container=$(docker ps --format '{{.ID}}  {{.Names}}  ({{.Image}})' | fzf --height=40% --header='Select a container to enter' | awk '{print $1}')
+
+if [[ -n "$container" ]]; then
+  exec docker exec -it "$container" bash
+fi
